@@ -447,7 +447,7 @@ mark.verify::after{content:attr(data-tag);margin-left:6px;font-size:11px;font-we
 @media (prefers-color-scheme:dark){.draft-note{color:#ffd28a}mark.verify::after{color:#ffd28a}}
 
 /* 지원 페이지 연락 카드 */
-.contact{max-width:760px;margin:40px auto 0;padding:28px;text-align:center}
+.contact{max-width:760px;margin:40px auto 0;padding:28px 44px;text-align:center}
 .contact .h-s{margin-bottom:6px}
 
 @media (max-width:700px){
@@ -458,7 +458,7 @@ mark.verify::after{content:attr(data-tag);margin-left:6px;font-size:11px;font-we
   .feat > div:nth-last-child(-n+2):nth-child(odd){border-bottom:1px solid color-mix(in srgb,var(--separator) 70%,transparent)}
   .feat > div:last-child{border-bottom:0}
   .facts{padding:2px 20px}
-  .doc{padding:24px 20px;margin-top:28px}
+  .doc{padding:24px 20px;margin-top:28px}.contact{padding:24px 20px}
   .doc.prose h2{font-size:21px}
   .draft-note{font-size:13px}
   .shots img{max-height:420px}
