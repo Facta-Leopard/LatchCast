@@ -8,9 +8,11 @@
   const LANGS = S.langs || [['en', 'English']];
   const CODES = LANGS.map((l) => l[0]);
   const KEY = 'lg-lang-' + (S.id || 'site');
+  // urlLang: 언어를 브라우저 저장소에 두지 않고 주소(?lang=)에만 남김
+  const URLLANG = !!S.urlLang;
   const pickInitial = () => {
     try { const q = new URLSearchParams(location.search).get('lang'); if (q && CODES.includes(q)) return q; } catch (e) {}
-    try { const v = localStorage.getItem(KEY); if (v && CODES.includes(v)) return v; } catch (e) {}
+    if (!URLLANG) { try { const v = localStorage.getItem(KEY); if (v && CODES.includes(v)) return v; } catch (e) {} }
     const nav = (navigator.languages || [navigator.language || '']).map((x) => String(x));
     for (const n of nav) {
       const low = n.toLowerCase();
@@ -182,12 +184,29 @@
     const d = S.descriptions && S.descriptions[page()]; if (d) { let m = document.querySelector('meta[name="description"]'); if (m) m.content = L(d); }
     renderFoot();
     requestAnimationFrame(() => moveTo(navShown || navCur, true));
+    if (URLLANG) {
+      document.querySelectorAll('a[href]').forEach((a) => {
+        const h = a.getAttribute('href');
+        if (!h || /^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(h)) return;
+        try {
+          const u = new URL(h, location.href);
+          if (u.origin !== location.origin) return;
+          u.searchParams.set('lang', lang);
+          const q = u.search, hash = u.hash, path = h.split(/[?#]/)[0];
+          a.setAttribute('href', path + q + hash);
+        } catch (e) {}
+      });
+    }
     document.dispatchEvent(new CustomEvent('lg:lang', { detail: { lang } }));
   }
   function setLang(code) {
     if (!CODES.includes(code)) return;
     lang = code;
-    try { localStorage.setItem(KEY, code); } catch (e) {}
+    if (URLLANG) {
+      try { const u = new URL(location.href); u.searchParams.set('lang', code); history.replaceState(history.state, '', u); } catch (e) {}
+    } else {
+      try { localStorage.setItem(KEY, code); } catch (e) {}
+    }
     apply();
   }
   window.LG.setLang = setLang;

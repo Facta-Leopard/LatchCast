@@ -424,6 +424,7 @@ main{padding-bottom:72px}
 .doc{max-width:760px;margin:40px auto 0;padding:40px 44px}
 .doc.prose h2{font-size:24px;margin-top:44px;padding-top:4px}
 .doc.prose h2:first-child{margin-top:0}
+.doc.prose section+section{margin-top:40px}
 .doc.prose h3{font-size:18px}
 .doc.prose table{font-size:14px}
 .doc.prose td:first-child{font-weight:600;white-space:nowrap}
