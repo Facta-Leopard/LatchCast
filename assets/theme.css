@@ -1,0 +1,4 @@
+/* LatchCast 색: 기존 사이트 accent(#27685a / 다크 #82d1bd) + 아이콘의 청록 배경·놋쇠 걸쇠·분홍 귀.
+   대비: 라이트 accent/흰색 6.5:1, 흰 글자/accent 6.5:1 · 다크 accent/#141618 10.2:1, on-accent/accent 9.6:1 */
+:root{--accent:#27685a;--on-accent:#ffffff;--wash-1:#d4ad5a;--wash-2:#e9a3a8;--wash-3:#2e6b7d}
+@media (prefers-color-scheme:dark){:root{--accent:#82d1bd;--on-accent:#0b1f1a;--wash-1:#b8913f;--wash-2:#c9787f;--wash-3:#2e6b7d}}
