@@ -395,6 +395,8 @@ main{padding-bottom:72px}
 .app-icon{display:block;width:128px;height:128px;margin:0 auto;border-radius:28px;box-shadow:0 18px 40px var(--shadow),0 0 0 1px color-mix(in srgb,var(--label) 8%,transparent)}
 .app-icon.mac{border-radius:0;box-shadow:none;filter:drop-shadow(0 18px 30px var(--shadow))}
 .app-hero .h-hero{margin-top:28px}
+.app-hero .eyebrow{margin-top:28px}
+.app-hero .eyebrow+.h-hero{margin-top:6px}
 .app-hero .lead{max-width:680px}
 .plat{margin:14px 0 0;font-size:14px;color:var(--label-2)}
 .store-btn svg{flex:none}
