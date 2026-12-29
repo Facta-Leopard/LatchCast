@@ -1,0 +1,65 @@
+/* Support page only. Keep the external link accessible even if the frame cannot load. */
+html:has(#fleo[open]) { overflow: hidden; }
+#fleo:not([open]) { display: none; }
+#fleo {
+  padding: 0;
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--r-card);
+  width: min(1050px, 94vw);
+  height: min(840px, 92vh);
+  height: min(840px, 92dvh);
+  max-width: none;
+  max-height: none;
+  color: var(--label);
+  background: var(--surface);
+  box-shadow: 0 20px 80px rgba(0,0,0,.3);
+}
+#fleo::backdrop {
+  background: rgba(10,22,26,.48);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.fleo-panel { display: flex; flex-direction: column; height: 100%; }
+.fleo-head { display: flex; align-items: center; gap: 16px; padding: 12px 16px 6px 22px; }
+#fleo-title { margin: 0 auto 0 0; font-size: 18px; line-height: 1.25; letter-spacing: -.02em; }
+.fleo-head a { font-size: 14px; }
+.fleo-head button { flex: none; width: 38px; height: 38px; font-size: 24px; font-weight: 400; }
+#fleo-info {
+  margin: 0;
+  padding: 0 22px 12px;
+  color: var(--label-2);
+  font-size: 14px;
+  line-height: 1.5;
+  max-height: 20vh;
+  overflow: auto;
+}
+.fleo-screen { flex: 1 0 160px; position: relative; background: #07152e; }
+.fleo-screen iframe { display: block; width: 100%; height: 100%; border: 0; }
+.fleo-dial {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: clamp(16px, 4vw, 46px);
+  font: 16px/1.35 ui-monospace, monospace;
+  background: repeating-linear-gradient(transparent 0 2px, #0002 2px 4px), #07152e;
+  color: #bcffde;
+  cursor: pointer;
+}
+.fleo-dial strong { color: #78dcff; letter-spacing: .15em; }
+.fleo-dial span { animation: fleo-line .12s both; }
+.fleo-dial span:nth-child(3) { animation-delay: .25s; }
+.fleo-dial span:nth-child(4) { animation-delay: .5s; }
+.fleo-dial span:last-child { animation-delay: .8s; color: #fff; }
+@keyframes fleo-line { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 640px), (max-height: 480px) {
+  #fleo { width: 100%; height: 100vh; height: 100dvh; border-radius: 0; border: 0; }
+  .fleo-panel { box-sizing: border-box; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  .fleo-head { gap: 10px; padding: 8px 10px 6px 14px; }
+  #fleo-title { font-size: 16px; }
+  .fleo-head a, #fleo-info { font-size: 13px; }
+  #fleo-info { padding: 0 14px 10px; }
+  .contact .cta-row a { white-space: normal; height: auto; min-height: 44px; padding-block: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .fleo-dial { display: none; } }
